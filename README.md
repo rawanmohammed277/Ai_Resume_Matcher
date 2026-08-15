@@ -1,96 +1,141 @@
-**AI CV Matcher** 🤖📄
-An AI-powered Resume Matching System that evaluates candidate CVs against job descriptions using advanced Natural Language Processing (NLP) and Sentence Transformers. Instead of relying solely on basic keyword matching, the application computes semantic similarity, identifies skill gaps, and suggests actionable learning recommendations to help job seekers optimize their applications.
+# AI CV Matcher 🤖📄
 
-📌**Project Overview**
-AI CV Matcher helps job seekers analyze how well their background aligns with specific roles. By parsing text and generating vector embeddings, the system calculates contextual match scores, pinpoints missing critical skills, and automatically recommends targeted resources to bridge those gaps.
+An AI-powered **Resume Matching and Career Recommendation System** that evaluates how well a candidate's CV aligns with specific job opportunities using **Natural Language Processing (NLP)** and **Sentence Transformers**.
 
-**Key Capabilities**
-Text Extraction: Extracts raw text directly from PDF resumes.
+Instead of relying on simple keyword matching, the system uses **semantic similarity** to understand the contextual relationship between a candidate's experience and job requirements. It calculates a match score, identifies missing skills, and provides personalized learning recommendations to help candidates improve their qualifications.
 
-Semantic Similarity: Computes context-aware similarity scores between resumes and job descriptions.
+---
 
-Smart Matching: Ranks target job listings based on calculated relevance scores.
+## 📌 Project Overview
 
-Skill Gap Identification: Detects missing key skills required for selected job roles.
+**AI CV Matcher** helps job seekers understand how well their background matches their target roles.
 
-Learning Recommendations: Provides customized suggestions and learning resources for missing competencies.
+The system analyzes an uploaded CV, extracts relevant information, and compares it against job descriptions using **text embeddings** and **Cosine Similarity**.
 
-✨ **Features**
-Resume Analysis: Automated parsing and text processing of uploaded CVs.
+The application can:
 
-Job Description Matching: High-accuracy semantic alignment using NLP techniques.
+- 📄 Extract text from PDF resumes
+- 🧠 Generate semantic embeddings for CVs and job descriptions
+- 🎯 Calculate contextual CV-to-job match scores
+- 📊 Rank job opportunities based on relevance
+- 🔍 Identify missing or underrepresented skills
+- 📚 Recommend learning resources for skill gaps
 
-CV Match Score: Contextual percentage score indicating role suitability.
+---
 
-Semantic Search: Powered by high-performance Sentence Transformers embeddings.
+## ✨ Key Features
 
-Missing Skills Detection: Real-time extraction of unfulfilled skill requirements.
+### 📄 Resume Analysis
 
-Personalized Recommendations: Dynamic resource links tailored to missing skills.
+Automatically extracts and preprocesses text from uploaded PDF resumes using **PyPDF2**.
 
-🛠️ **Technologies Used**
-Language & Core Libraries: Python, Pandas, NumPy
+### 🧠 Semantic Job Matching
 
-NLP & AI: Sentence Transformers, Hugging Face
+Uses **Sentence Transformers** to understand the semantic meaning of CV content and job descriptions rather than depending only on exact keyword matches.
 
-Parsing & App Framework: PyPDF2, Streamlit
+### 📊 CV Match Score
 
-Development Environment: Google Colab
+Generates a similarity-based percentage score indicating how closely a candidate's profile matches a selected job opportunity.
 
-📊 **Dataset & Inputs**
-Job Postings Dataset: Structured collection of job postings and requirements (all_job_post.csv).
+### 🔎 Semantic Search & Job Ranking
 
-Resume Input: User-uploaded candidate CV (sample_cv.pdf).
+Compares the candidate's CV against multiple job postings and ranks them according to their semantic relevance.
 
-Skills Taxonomy: Extracted skill sets associated with target job categories.
+### 🛠️ Skill Gap Analysis
 
-🔄 **Workflow Architecture**
-Load Data: Import and preprocess job posting datasets.
+Identifies important skills mentioned in job requirements that are missing from the candidate's profile.
 
-Text Extraction: Parse text from uploaded CV PDFs using PyPDF2.
+### 📚 Personalized Learning Recommendations
 
-Embedding Generation: Transform CV and job texts into dense vector embeddings via Sentence Transformers.
+Maps detected skill gaps to relevant learning resources, helping candidates build the skills required for their target roles.
 
-Similarity Computation: Compute Cosine Similarity between vector representations.
+---
 
-Job Ranking: Rank opportunities by relevance based on similarity percentage.
+## 🛠️ Technologies & Tools
 
-Gap Analysis: Compare candidate skills against job requirements to output missing skills.
+### Programming & Data Processing
 
-Resource Mapping: Generate learning paths and recommendations for identified skill gaps.
+- Python
+- Pandas
+- NumPy
 
-🤖 **Model Details**
-Embedding Model: all-MiniLM-L6-v2 (Sentence Transformers)
+### NLP & Machine Learning
 
-Similarity Metric: Cosine Similarity
+- Sentence Transformers
+- Hugging Face
+- Cosine Similarity
 
-**Project Structure**
-AI-CV-Matcher/
-│
-├── app.py                   # Streamlit web application entry point
-├── matcher.ipynb            # Jupyter Notebook for experimentation & model testing
-├── requirements.txt         # Project dependencies
-├── recommendation.py        # Logic for skill extraction & learning recommendations
-│
-├── data/
-│   ├── all_job_post.csv     # Job descriptions dataset
-│   └── sample_cv.pdf        # Example candidate resume
-│
-├── images/                  # Screenshots and UI assets
-└── README.md                # Project documentation
+### PDF Processing & Application
 
-🚀 **Future Improvements**
-[ ] Add support for DOCX resume formats.
+- PyPDF2
+- Streamlit
 
-[ ] Implement comprehensive ATS (Applicant Tracking System) compatibility scoring.
+### Development Environment
 
-[ ] Integrate LLM-powered feedback for detailed resume rewrite suggestions.
+- Google Colab
+- Jupyter Notebook
 
-[ ] Enable multi-language resume and job posting analysis.
+---
 
-[ ] Direct integration with live job boards (e.g., LinkedIn Jobs API).
+## 📊 Dataset & Inputs
 
-👤 **Author**
-Rawan Abdelhamied
+### Job Postings Dataset
 
-AI Student | Data Analytics | Machine Learning
+A structured dataset containing job titles, descriptions, and required skills:
+
+`all_job_post.csv`
+
+### Resume Input
+
+A sample candidate CV provided as a PDF:
+
+`sample_cv.pdf`
+
+### Skills Taxonomy
+
+A collection of skills extracted from job categories and requirements, used for skill-gap analysis and recommendation generation.
+
+---
+
+## 🔄 System Workflow
+
+```text
+                 ┌─────────────────┐
+                 │   Upload CV     │
+                 └────────┬────────┘
+                          │
+                          ▼
+                 ┌─────────────────┐
+                 │ Text Extraction │
+                 │    (PyPDF2)     │
+                 └────────┬────────┘
+                          │
+                          ▼
+                 ┌─────────────────┐
+                 │ Text Processing │
+                 └────────┬────────┘
+                          │
+                          ▼
+                 ┌────────────────────────┐
+                 │ Sentence Transformer  │
+                 │   Text Embeddings      │
+                 └───────────┬────────────┘
+                             │
+                             ▼
+                 ┌────────────────────────┐
+                 │  Cosine Similarity      │
+                 │ CV ↔ Job Description    │
+                 └───────────┬────────────┘
+                             │
+                ┌────────────┴────────────┐
+                ▼                         ▼
+        ┌───────────────┐        ┌────────────────┐
+        │ Job Ranking   │        │ Skill Gap      │
+        │ & Match Score │        │ Identification │
+        └───────────────┘        └───────┬────────┘
+                                        │
+                                        ▼
+                              ┌────────────────────┐
+                              │ Learning Resources │
+                              │  & Recommendations │
+                              └────────────────────┘
